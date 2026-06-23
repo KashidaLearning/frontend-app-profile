@@ -237,7 +237,7 @@ const ProfilePage = ({ params }) => {
                     )}
                     >
                       <DateJoined date={dateJoined} />
-                      <UserCertificateSummary count={courseCertificates?.length || 0} />
+                      {/* <UserCertificateSummary count={courseCertificates?.length || 0} /> */}
                     </div>
                   </div>
                   <div className={classNames([
@@ -380,19 +380,7 @@ const ProfilePage = ({ params }) => {
               </div>
             </div>
           </div>
-          <div
-            className={classNames([
-              'col container-fluid d-inline-flex bg-color-grey-FBFAF9 h-100 w-100 align-items-start justify-content-start g-3rem',
-              isMobileView ? 'py-4 px-3' : 'px-120px py-6',
-            ])}
-          >
-            {isBlockVisible((courseCertificates || []).length) && (
-            <Certificates
-              certificates={courseCertificates || []}
-              formId="certificates"
-            />
-            )}
-          </div>
+         {/* Certificates section hidden for SBMF */}
         </>
       )}
     </div>
