@@ -12,7 +12,6 @@ import messages from './Visibility.messages';
 const SBMF_SITE_DISPLAY_NAME = 'مهارات المستقبل';
 
 const Visibility = ({ to = 'private' }) => {
-const Visibility = ({ to = 'private' }) => {
   const intl = useIntl();
   const icon = to === 'private' ? faEyeSlash : faEye;
   const label = to === 'private'
