@@ -18,6 +18,7 @@ const customMessages = {
     // parenthetical detail per stage, since those distinctions aren't
     // used in Saudi Arabia).
     'profile.education.levels.p': 'الدكتوراه',
+    'profile.profile.information': 'الملف الشخصي',
     'profile.education.levels.m': 'الماجستير',
     'profile.education.levels.b': 'البكالوريوس',
     'profile.education.levels.a': 'شهادة مهنية / دبلوم',
