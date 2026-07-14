@@ -4,3 +4,13 @@
 @import "~@edx/frontend-component-footer/dist/footer";
 
 @import 'profile/index';
+.profile-page {
+    background: linear-gradient(90deg, #7189ac, #a9bbd1) !important;
+}
+.bg-white {
+    background: linear-gradient(90deg, #7189ac, #a9bbd1) !important;
+}
+button.pgn__stateful-btn.pgn__stateful-btn-state-null.btn.btn-primary {
+    min-width: 99px;
+    height: 45px !important;
+}

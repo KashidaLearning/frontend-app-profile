@@ -27,8 +27,6 @@ import {
 
 import ProfileAvatar from './forms/ProfileAvatar';
 import Name from './forms/Name';
-import Country from './forms/Country';
-import PreferredLanguage from './forms/PreferredLanguage';
 import Education from './forms/Education';
 import SocialLinks from './forms/SocialLinks';
 import Bio from './forms/Bio';
@@ -59,15 +57,11 @@ const ProfilePage = ({ params }) => {
     savePhotoState,
     isLoadingProfile,
     photoUploadError,
-    country,
-    visibilityCountry,
     levelOfEducation,
     visibilityLevelOfEducation,
     socialLinks,
     draftSocialLinksByPlatform,
     visibilitySocialLinks,
-    languageProficiencies,
-    visibilityLanguageProficiencies,
     bio,
     visibilityBio,
     saveState,
@@ -325,22 +319,6 @@ const ProfilePage = ({ params }) => {
                     {...commonFormProps}
                   />
                   )}
-                  {isBlockVisible(country) && (
-                  <Country
-                    country={country}
-                    visibilityCountry={visibilityCountry}
-                    formId="country"
-                    {...commonFormProps}
-                  />
-                  )}
-                  {isBlockVisible((languageProficiencies || []).length) && (
-                  <PreferredLanguage
-                    languageProficiencies={languageProficiencies || []}
-                    visibilityLanguageProficiencies={visibilityLanguageProficiencies}
-                    formId="languageProficiencies"
-                    {...commonFormProps}
-                  />
-                  )}
                   {isBlockVisible(levelOfEducation) && (
                   <Education
                     levelOfEducation={levelOfEducation}
@@ -399,14 +377,8 @@ ProfilePage.propTypes = {
   courseCertificates: PropTypes.arrayOf(PropTypes.shape({
     title: PropTypes.string,
   })),
-  country: PropTypes.string,
-  visibilityCountry: PropTypes.string,
   levelOfEducation: PropTypes.string,
   visibilityLevelOfEducation: PropTypes.string,
-  languageProficiencies: PropTypes.arrayOf(PropTypes.shape({
-    code: PropTypes.string.isRequired,
-  })),
-  visibilityLanguageProficiencies: PropTypes.string,
   name: PropTypes.string,
   visibilityName: PropTypes.string,
   socialLinks: PropTypes.arrayOf(PropTypes.shape({
@@ -436,19 +408,15 @@ ProfilePage.defaultProps = {
   profileImage: {},
   name: null,
   levelOfEducation: null,
-  country: null,
   socialLinks: [],
   draftSocialLinksByPlatform: {},
   bio: null,
-  languageProficiencies: [],
   courseCertificates: [],
   requiresParentalConsent: null,
   dateJoined: null,
   visibilityName: null,
-  visibilityCountry: null,
   visibilityLevelOfEducation: null,
   visibilitySocialLinks: null,
-  visibilityLanguageProficiencies: null,
   visibilityBio: null,
   isLoadingProfile: false,
 };

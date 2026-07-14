@@ -17,15 +17,15 @@ import { useIsVisibilityEnabled } from '../data/hooks';
 const platformDisplayInfo = {
   facebook: {
     icon: faFacebook,
-    name: 'Facebook',
+    name: 'فايسبوك',
   },
   x: {
     icon: faXTwitter,
-    name: 'X (Twitter)',
+    name: 'X (تويتر)',
   },
   linkedin: {
     icon: faLinkedin,
-    name: 'LinkedIn',
+    name: 'لينكد ان',
   },
 };
 

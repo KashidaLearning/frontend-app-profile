@@ -12,13 +12,13 @@ const EDUCATION_LEVELS = [
 
 const SOCIAL = {
   linkedin: {
-    title: 'LinkedIn',
+    title: 'لينكد ان',
   },
   x: {
     title: 'X',
   },
   facebook: {
-    title: 'Facebook',
+    title: 'فايسبوك',
   },
 };
 

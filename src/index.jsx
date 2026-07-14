@@ -21,6 +21,7 @@ import Header from '@edx/frontend-component-header';
 import { FooterSlot } from '@edx/frontend-component-footer';
 
 import messages from './i18n';
+import customMessages from './i18n/customMessages';
 import configureStore from './data/configureStore';
 
 import Head from './head/Head';
@@ -49,7 +50,7 @@ subscribe(APP_INIT_ERROR, (error) => {
 });
 
 initialize({
-  messages,
+  messages: [...messages, customMessages],
   hydrateAuthenticatedUser: true,
   handlers: {
     config: () => {

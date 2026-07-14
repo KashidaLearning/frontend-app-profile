@@ -1,20 +1,25 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { useIntl } from '@edx/frontend-platform/i18n';
-import { getConfig } from '@edx/frontend-platform';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEyeSlash, faEye } from '@fortawesome/free-regular-svg-icons';
 
 import messages from './Visibility.messages';
 
+// SBMF: display name shown in "who can see this" labels. Overrides the
+// platform's SITE_NAME config value so this always reads "مهارات المستقبل"
+// regardless of what SITE_NAME is set to elsewhere on the platform.
+const SBMF_SITE_DISPLAY_NAME = 'مهارات المستقبل';
+
+const Visibility = ({ to = 'private' }) => {
 const Visibility = ({ to = 'private' }) => {
   const intl = useIntl();
   const icon = to === 'private' ? faEyeSlash : faEye;
   const label = to === 'private'
-    ? intl.formatMessage(messages['profile.visibility.who.just.me'])
-    : intl.formatMessage(messages['profile.visibility.who.everyone'], {
-      siteName: getConfig().SITE_NAME,
-    });
+      ? intl.formatMessage(messages['profile.visibility.who.just.me'])
+      : intl.formatMessage(messages['profile.visibility.who.everyone'], {
+        siteName: SBMF_SITE_DISPLAY_NAME,
+      });
 
   return (
     <span className="ml-auto small text-muted">
@@ -56,7 +61,7 @@ const VisibilitySelect = ({
         </option>
         <option key="all_users" value="all_users">
           {intl.formatMessage(messages['profile.visibility.who.everyone'], {
-            siteName: getConfig().SITE_NAME,
+            siteName: SBMF_SITE_DISPLAY_NAME,
           })}
         </option>
       </select>
