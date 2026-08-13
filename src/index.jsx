@@ -17,8 +17,10 @@ import React from 'react';
 // eslint-disable-next-line import/no-unresolved
 import { createRoot } from 'react-dom/client';
 
-import Header from '@edx/frontend-component-header';
-import { FooterSlot } from '@edx/frontend-component-footer';
+import {
+  RowadFooter,
+  RowadHeader,
+} from '@edx/frontend-component-header';
 
 import messages from './i18n';
 import configureStore from './data/configureStore';
@@ -34,11 +36,11 @@ subscribe(APP_READY, async () => {
   rootNode.render(
     <AppProvider store={configureStore()}>
       <Head />
-      <Header />
+      <RowadHeader />
       <main id="main">
         <AppRoutes />
       </main>
-      <FooterSlot />
+      <RowadFooter />
     </AppProvider>,
     document.getElementById('root'),
   );
